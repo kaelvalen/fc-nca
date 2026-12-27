@@ -18,7 +18,7 @@ Each model scores plans of up to 120 cells in three strips, either firebreaks (a
 
 *Gap* is the promised minus the achieved reduction in burned cells. *Regret* is the reduction reached by the same search inside the simulator minus that of the model's plan, so lower is better.
 
-Hypotheses, tests and the rule for choosing the main model were written down before any planner run, and later changes are dated amendments: [preregistration](docs/superpowers/specs/2026-12-22-exploitation-prereg.md).
+Hypotheses, tests and the rule for choosing the main model were written down before any planner run, and later changes are dated amendments: [preregistration](docs/preregistration.md).
 
 ## Results
 

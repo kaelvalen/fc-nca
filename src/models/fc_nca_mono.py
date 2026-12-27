@@ -9,7 +9,7 @@ would hold had it never burned (s = u * exp(h(E))), one step is
 
 W, kappa, m >= 0; h, kappa nondecreasing; delta in (0, 1) sees neither fuel nor moisture.
 Summing over time turns this into a recursion on cumulative fire that is monotone in fuel and
-initial fire; the proof is in docs/superpowers/specs/2026-12-22-monotone-fc-nca-g2.md.
+initial fire; the proof is in docs/monotone_proof.md.
 It needs `static` to be constant during the rollout.
 """
 
