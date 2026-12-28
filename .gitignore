@@ -9,6 +9,7 @@ __pycache__/
 # Local artifacts and outputs
 runs/
 outputs/
+logs/
 checkpoints/
 data_cache/
 paper/*.aux
