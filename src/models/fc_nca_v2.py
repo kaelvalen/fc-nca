@@ -198,8 +198,11 @@ class FuelConservingNCA8Fire(nn.Module):
         fire_eps: float = 1.0e-2,
         hidden_alpha: float = 0.30,
         extra_elev_kernels: bool = False,
+        use_physics_constraint: bool = True,
     ) -> None:
         super().__init__()
+        # False gives the unconstrained update of FuelConservingNCA, for the constraints x kernels ablation.
+        self.use_physics_constraint = bool(use_physics_constraint)
         self.static_channels = int(static_channels)
         self.hidden_channels = int(hidden_channels)
         self.hidden_dims = tuple(int(d) for d in hidden_dims)
@@ -269,8 +272,11 @@ class FuelConservingNCA8Fire(nn.Module):
         assert self.head.bias is not None
         nn.init.zeros_(self.head.bias)
         with torch.no_grad():
-            self.head.bias[0] = -2.0
-            self.head.bias[1] = -0.8
+            if self.use_physics_constraint:
+                self.head.bias[0] = -2.0
+                self.head.bias[1] = -0.8
+            else:  # as in FuelConservingNCA
+                self.head.bias[0] = 0.01
 
     def count_parameters(self) -> int:
         return sum(p.numel() for p in self.parameters() if p.requires_grad)
@@ -324,17 +330,21 @@ class FuelConservingNCA8Fire(nn.Module):
         feats = self.perceive(static, fire, fuel, hidden)
 
         out = self.head(self.mlp(feats))
-        r_t = torch.sigmoid(out[:, 0:1])
-        delta_t = torch.sigmoid(out[:, 1:2])
         delta_c = out[:, 2:]
+        if self.use_physics_constraint:
+            r_t = torch.sigmoid(out[:, 0:1])
+            delta_t = torch.sigmoid(out[:, 1:2])
 
-        nb_fire = F.max_pool2d(fire, kernel_size=3, stride=1, padding=1)
-        m_t = (nb_fire > self.fire_eps).to(fire.dtype)
+            nb_fire = F.max_pool2d(fire, kernel_size=3, stride=1, padding=1)
+            m_t = (nb_fire > self.fire_eps).to(fire.dtype)
 
-        u_safe = fuel.clamp_min(0.0)
-        du_t = m_t * r_t * u_safe
-        u_next = (u_safe - du_t).clamp_min(0.0)
-        f_next = ((1.0 - delta_t) * fire + du_t).clamp(0.0, 1.0)
+            u_safe = fuel.clamp_min(0.0)
+            du_t = m_t * r_t * u_safe
+            u_next = (u_safe - du_t).clamp_min(0.0)
+            f_next = ((1.0 - delta_t) * fire + du_t).clamp(0.0, 1.0)
+        else:
+            f_next = (fire + out[:, 0:1]).clamp(0.0, 1.0)
+            u_next = fuel + out[:, 1:2]
         c_next = (1.0 - self.hidden_alpha) * hidden + self.hidden_alpha * torch.tanh(
             delta_c
         )

@@ -449,3 +449,27 @@ Two additions for the paper. Neither changes a registered test or the choice of 
   two-sided, and Holm correction over the five. The registered results were known when this was written.
 - **A planner without a model.** `rule_baseline.py` draws one straight line of three strips across the wind, five cells
   ahead of the fire. The rule was fixed before its result was computed, and was not changed afterwards.
+
+## Amendment 15 (2026-12-28, exploratory, written before either new model was trained)
+
+**Question.** 8-fire differs from the unconstrained NCA in two ways: the constraints on fuel and ignition, and the eight
+learned fire kernels. The paper leaves open which of them lowers regret. This fills the two missing cells of the 2 x 2
+design.
+
+**Models.** `fc4`: constraints, no learned kernels (the first FC-NCA, 15,048 parameters). `unc8`: learned kernels, no
+constraints (8-fire with the update of the unconstrained NCA, 16,144 parameters). Both with the registered shared
+setting (learning rate 3e-3, 90 epochs, p_t0 = 0.25), seeds 42 to 46, both simulators, planned on the 32 registered
+test scenarios with 4,000 evaluations and both treatments (`kernel_ablation.py`). The two registered cells, 8-fire and
+the unconstrained NCA, are taken from the registered run unchanged.
+
+**Reading, fixed now.** Regret per scenario is averaged over seeds and both treatments. The effect of a component is
+the regret without it minus the regret with it, averaged over the two levels of the other component. Each of the two
+effects is tested with a two-sided Wilcoxon test over the 32 scenarios, Holm-corrected over the two within each
+simulator, with a one-sample t test over the 5 seeds beside it. A component is said to lower regret in a simulator if
+its effect is positive with an adjusted p below 0.05. The interaction and the effects per treatment are reported
+without tests.
+
+**Expected.** Both effects positive in the base simulator. In the second simulator the kernels larger than the
+constraints, since the constraints share the burn law of the base simulator.
+
+**Status.** Exploratory. It changes no registered test or result and not the choice of the main model.
