@@ -24,7 +24,7 @@ Peki doğru yeri nasıl buluyoruz? Bir arama programımız var; 4.000 farklı pl
 
 ## 6. Modeller simülatör yangınlarıyla eğitildi, uydu verisinde de denendi
 
-Modelleri iki tür veriyle çalıştım. Asıl veri, simülatörlerimin ürettiği yangınlar: her biri 256 eğitim yangını üretiyor, planlama da bunlardan ayrı senaryolarda. Gerçek bir yangında bir planın sonucunu ölçemeyiz, bu yüzden planlama burada. Modeli gerçek uydu verisinde de denedim: WildfireSpreadTS, ABD’deki yangınların günlük uydu görüntüleri. Beş gün ileriyi tahmin etmede FC-NCA, çok daha büyük U-Net ile aynı başarıyı verdi.
+Modellerin eğitim verisini simülatörlerim üretiyor, her biri 256 yangın. Planları da aynı simülatörlerde sınıyorum, çünkü gerçek bir yangında bir planın sonucunu göremeyiz. Modeli bir de uydu verisinde denedim: WildfireSpreadTS, ABD’deki yangınların günlük uydu kayıtları. Beş gün sonrasını tahmin etmede FC-NCA, kendisinden 12 kat büyük U-Net kadar iyi çıktı; bu veride plan sınamadım.
 
 ## 7. Yangını en çok küçülten planları FC-NCA seçti
 
