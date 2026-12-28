@@ -1,6 +1,6 @@
 # Konuşma metni
 
-Sunumun notlarından alındı. Hedef süre 5 dakika: 8 slayt anlatılır, sonda kaynakça var.
+Sunumun notlarından alındı. Hedef süre 5 dakika: 9 slayt anlatılır, sonda kaynakça var.
 
 ## 1. Yangının önünde nereyi temizlemeli?
 
@@ -22,18 +22,22 @@ Peki doğru yeri nasıl buluyoruz? Bir arama programımız var; 4.000 farklı pl
 
 Önce modeli kurdum: FC-NCA, yani yakıtı koruyan nöral hücresel otomat. Harita hücrelerden oluşuyor ve her hücrede aynı küçük sinir ağı çalışıyor. Her hücre 12 değer taşıyor: yükselti, rüzgârın iki bileşeni, nem, ateş, yakıt ve ağın kendi hafızası olan 6 gizli değer. Hücre bunlara ve komşularına dört sabit filtreyle bakıyor: birim, Sobel x, Sobel y ve Laplace; yani kendisi, iki yöndeki eğim ve komşulardan farkı. Bunlara sekiz öğrenilen filtre ekledim; her biri bir komşu yönünden başlıyor ve ateşin hangi yönden geldiğini yakalıyor. Böylece her hücrede 56 sayı oluyor. Ağ bunları 128 ve 64 nöronluk iki katmandan geçirip iki oran veriyor: yakıtın ne kadarı yanacak, ateşin ne kadarı sönecek; bir de hafızasını güncelliyor. Son kutuda yangının kuralları var: yanan yakıt eksilir, geri gelmez, komşusunda ateş olmayan hücre tutuşmaz. Bunları ağ öğrenmiyor, modelin içine ben koydum. Modeli simülatörün yangınlarıyla eğittim: model kendi kendine 16 adıma kadar ilerliyor ve simülatörle karşılaştırılıyor. Bu adım tekrarlandıkça yangın haritada ilerliyor. Kuralları ve 8 filtreyi ayrı ayrı da denedim: tek başına hiçbiri yetmiyor, en düşük kayıp ikisi birlikteyken.
 
-## 6. Yangını en çok küçülten planları FC-NCA seçti
+## 6. Modeller simülatör yangınlarıyla eğitildi, uydu verisinde de denendi
+
+Modelleri iki tür veriyle çalıştım. Asıl veri, simülatörlerimin ürettiği yangınlar: her biri 256 eğitim yangını üretiyor, planlama da bunlardan ayrı senaryolarda. Gerçek bir yangında bir planın sonucunu ölçemeyiz, bu yüzden planlama burada. Modeli gerçek uydu verisinde de denedim: WildfireSpreadTS, ABD’deki yangınların günlük uydu görüntüleri. Beş gün ileriyi tahmin etmede FC-NCA, çok daha büyük U-Net ile aynı başarıyı verdi.
+
+## 7. Yangını en çok küçülten planları FC-NCA seçti
 
 Sonra aramayı altı farklı modelle yaptım ve seçilen her planı simülatörde uyguladım. Çubuklar, o planla yanan alanın yüzde kaç azaldığını gösteriyor; uzun olan iyi. En üstteki, aramayı doğrudan simülatörle yapsaydık alacağımız sonuç. Modeller içinde ona en çok yaklaşan FC-NCA. İkinci simülatörün yanma kuralı farklı, orada da önde. Model kullanmadan basit bir kural da denedim: rüzgâr yangını hangi yöne itiyorsa, o yönde ateşin 5 hücre önüne, rüzgâra dik bir şerit çektim. Bununla yüzde 19’da kalıyoruz. Başta gösterdiğim planı da FC-NCA seçmişti: yüzde 47 azalma tahmin etti, yüzde 46 oldu. Fark birinci simülatörde beş rakibin dördüne, ikincide ikisine karşı istatistiksel olarak anlamlı.
 
-## 7. Kalan hatayı ispatla sıfırladım, planlar kötüleşti
+## 8. Kalan hatayı ispatla sıfırladım, planlar kötüleşti
 
 FC-NCA’nın bir hatası kalmıştı. Siyah kareler, modelin “otu azaltırsan yangın büyür” dediği planlar; bu neredeyse hiçbir zaman doğru değil. U-Net yüz planın 44’ünde böyle diyor, FC-NCA üç dördünde. Bunu söylemesi imkânsız olan ikinci bir model kurdum ve ispatladım: sağdaki tertemiz. Ama planları iyileşmedi, kötüleşti. Çünkü ispat sadece yönü garanti ediyor: temizlik zarar vermez. Ne kadar fayda ettiğini garanti etmiyor ve bu model faydayı küçük tahmin ediyor. Fark inceltmeden geliyor: yangın şeridinde garantili model FC-NCA’dan bile iyi, ama yakıtın bir kısmı kaldığında yanmanın ne kadar azalacağını küçük tahmin ediyor. Deneyden önce kayda geçirdiğim beklenti, ters tepki veremeyen modelin daha iyi plan çıkaracağıydı; deney bunu desteklemedi.
 
-## 8. Seçilen planı uygulayıp sonucuna baktım
+## 9. Seçilen planı uygulayıp sonucuna baktım
 
 Farkım, seçilen planı uygulayıp sonucuna bakmam. Programa üç kat fazla plan denettim. Kuralsız modelde tahmin yükseldi ama sonuç yükselmedi: başta söylediğim risk gerçekleşti, program modelin hatasını buldu. FC-NCA’da tahmin de sonuç da birlikte yükseldi. Sadece modele baksaydım ikisi de başarılı görünecekti. İkinci farkım model: küçük ve yangının kuralları içinde. Üçüncüsü ispat: temizliğin zarar vermeyeceğini garanti eden, bildiğim kadarıyla ilk öğrenilmiş yangın modeli. Teşekkür ederim, sorularınızı alabilirim.
 
-## 9. Kaynakça
+## 10. Kaynakça
 
 Soru-cevap sırasında bu slayt açık kalır.

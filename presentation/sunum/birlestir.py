@@ -69,7 +69,7 @@ html=f'''<!DOCTYPE html>
 <head>
 <meta charset="utf-8">
 <title>FC-NCA sunumu</title>
-<meta name="claude:search" content="FC-NCA projesinin 9 slaytlık sunumu, tek sayfa halinde. Kapakta eğitilmiş model tarayıcıda canlı çalışır: piksel ormanda yangın yayılır, tıklayınca yeni yangın başlar. Ok tuşlarıyla ilerlenir, F tam ekran açar, telefonda slaytlar alt alta kayar.">
+<meta name="claude:search" content="FC-NCA projesinin 10 slaytlık sunumu, tek sayfa halinde. Kapakta eğitilmiş model tarayıcıda canlı çalışır: piksel ormanda yangın yayılır, tıklayınca yeni yangın başlar. Ok tuşlarıyla ilerlenir, F tam ekran açar, telefonda slaytlar alt alta kayar.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
 {ff}{css}
