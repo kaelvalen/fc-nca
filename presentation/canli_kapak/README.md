@@ -24,7 +24,7 @@ Başka bir checkpoint koymak için bu klasörde:
 ```
 python3 paketle.py <best.pt>
 python3 kontrol.py <best.pt> 100
-cd ../sunum && python3 birlestir.py && python3 pdf.py
+cd .. && python3 birlestir.py && python3 pdf.py
 ```
 
 `nca.wasm` derlemesi:

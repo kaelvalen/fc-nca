@@ -1,7 +1,7 @@
 # Builds FC-NCA_sunum.html: every slide, font and picture plus the live model in one offline file.
 # Usage: python3 birlestir.py
 import re,json,base64,pathlib
-R=str(pathlib.Path(__file__).resolve().parent)+'/'; P=R; C=R+'../canli_kapak/'
+R=str(pathlib.Path(__file__).resolve().parent)+'/'; P=R; C=R+'canli_kapak/'
 b64=lambda p:base64.b64encode(open(p,'rb').read()).decode()
 order=json.load(open(P+'deck.json'))['order']; css=open(P+'deck.css').read(); secs=''
 for i,k in enumerate(order,1):

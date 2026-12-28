@@ -79,6 +79,6 @@ uv run python -m src.experiments.paper_numbers paper/src/*.tex
 
 ## Other folders
 
-- `presentation/`: talk material, in Turkish. The current talk is [presentation/sunum/FC-NCA_sunum.html](presentation/sunum/FC-NCA_sunum.html), one offline file whose cover runs FC-NCA live in the browser; [sunum.pdf](presentation/sunum/sunum.pdf) is the static version. Speaker notes (`konusma_metni.md`) and slide sources are beside it, and `canli_kapak/` holds the WebAssembly model and its weights. `demo/` is the interactive page (run `python3 -m http.server` inside it) and `fc_nca_demo.mp4` the video. The other files belong to the earlier version of the talk.
+- `presentation/`: talk material, in Turkish. [presentation/FC-NCA_sunum.html](presentation/FC-NCA_sunum.html) is one offline file whose cover runs FC-NCA live in the browser; [sunum.pdf](presentation/sunum.pdf) is the static version and [sunum.pptx](presentation/sunum.pptx) is the PowerPoint file with speaker notes. Speaker notes (`konusma_metni.md`), slide sources (`slides/`) and build scripts (`birlestir.py`, `pdf.py`) are beside them, and `canli_kapak/` holds the WebAssembly model and its weights.
 - `src/demo/`: a local web demo, started with `uv run uvicorn src.demo.server:app --host 127.0.0.1 --port 8000`.
 - `paper/archive/`: the earlier paper on spread prediction, its figures, and the [earlier README](paper/archive/README.md) with the satellite benchmarks (NDWS and WildfireSpreadTS).
