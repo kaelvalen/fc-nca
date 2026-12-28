@@ -144,7 +144,7 @@ section{position:absolute;left:0;top:0;width:1920px;height:1080px;transform:scal
 <div class="stat" style="--i:2"><p class="big">32</p><p class="small">test senaryosu, her biri hem yangın şeridi hem inceltme ile</p></div>
 <div class="stat" style="--i:3"><p class="big">4.000</p><p class="small">CMA-ES değerlendirmesi her plan araması için</p></div>
 </div>
-<div class="note" style="--i:4;width:1500px;border-color:#111111"><h3 style="color:#111111">Ön kayıtlı beklenti</h3><p>“Otu azaltırsan yangın büyür” diyemeyen model, arama programına bulunacak hata bırakmaz; bu yüzden daha iyi plan çıkarır. Sonradan yapılan 14 ekin her biri gerekçesiyle kayıtta.</p></div>
+<div class="note" style="--i:4;width:1500px;border-color:#111111"><h3 style="color:#111111">Ön kayıtlı beklenti</h3><p>“Otu azaltırsan yangın büyür” diyemeyen model, arama programına bulunacak hata bırakmaz; bu yüzden daha iyi plan çıkarır. Sonradan yapılan 15 ekin her biri gerekçesiyle kayıtta.</p></div>
 <p class="pageno">9</p>
 </section></div>
 <div class="s" id="s-10"><section id="yedek-test" lang="tr">
@@ -195,7 +195,18 @@ section{position:absolute;left:0;top:0;width:1920px;height:1080px;transform:scal
 </div>
 <p class="pageno">12</p>
 </section></div>
-<div class="s" id="s-13"><section id="yedek-garanti" lang="tr">
+<div class="s" id="s-13"><section id="yedek-ablation" lang="tr">
+<p class="eyebrow">Yedek: Kısıt mı, çekirdek mi?</p>
+<h2 class="head" style="width:1728px;font-size:64px">Kısıtlar da çekirdekler de tek başına yetmiyor, ikisi birlikte en iyisi</h2>
+<table style="font-size:32px;color:#111111;width:1500px">
+<tr><th style="text-align:left;width:28%">Simülatörle aramaya göre kayıp</th><th style="text-align:right">1. sim., çekirdekli</th><th style="text-align:right">1. sim., çekirdeksiz</th><th style="text-align:right">2. sim., çekirdekli</th><th style="text-align:right">2. sim., çekirdeksiz</th></tr>
+<tr><td>Kısıtlı</td><td style="text-align:right"><b>0,036</b></td><td style="text-align:right">0,109</td><td style="text-align:right"><b>0,053</b></td><td style="text-align:right">0,165</td></tr>
+<tr><td>Kısıtsız</td><td style="text-align:right">0,047</td><td style="text-align:right">0,074</td><td style="text-align:right">0,186</td><td style="text-align:right">0,077</td></tr>
+</table>
+<p class="body" style="margin-top:64px;width:1450px">Sol üst FC-NCA, sağ alt kuralsız NCA. Diğer iki modeli deneyden önce yazıp ekledim. Kısıtlı ama çekirdeksiz model iki simülatörde de kuralsız NCA'dan kötü; çekirdekli ama kısıtsız model 2. simülatörde çöküyor. Keşif amaçlı; 5 eğitim, 32 senaryo.</p>
+<p class="pageno">13</p>
+</section></div>
+<div class="s" id="s-14"><section id="yedek-garanti" lang="tr">
 <p class="eyebrow">Yedek: FC-NCA + garanti mimarisi</p>
 <h2 style="width:1728px;font-size:64px;margin:0">Garantili varyant: ağ yakıtı görmez, hızlar asla negatif olamaz</h2>
 <svg width="1664" height="520" viewBox="0 0 1664 520" aria-label="Sinir ağı: 11 girdi, 64 ve 64 nöronlu iki gizli katman, 11 çıktı; çıktılar hücresel otomata yayılma hızlarını veriyor" style="position:absolute;left:128px;top:370px">
@@ -271,9 +282,9 @@ section{position:absolute;left:0;top:0;width:1920px;height:1080px;transform:scal
 <p class="" style="position:absolute;margin:0;left:1443px;top:560px;width:110px;text-align:center;font-size:24px;font-family:'Host Grotesk', Arial, sans-serif;font-weight:600;color:#111111;white-space:nowrap;">hücre</p>
 <p class="" style="position:absolute;margin:0;left:1333px;top:760px;width:340px;font-size:26px;color:#3D3D3D;line-height:1.35;">Isı birikir; eşiği geçen hücre, yakıtı oranında yanar.</p>
 <p class="foot">Ağ her hücrede aynı (1×1 konvolüsyon) ve hava başına bir kez çalışır. 5.647 parametre. İspatın sınırları sonraki slaytta.</p>
-<p class="pageno">13</p>
+<p class="pageno">14</p>
 </section></div>
-<div class="s" id="s-14"><section id="yedek-kanit" lang="tr">
+<div class="s" id="s-15"><section id="yedek-kanit" lang="tr">
 <p class="eyebrow">Yedek: Önermenin sınırı</p>
 <h2 class="head" style="width:1728px;font-size:64px">Varsayımlar bozulunca ters tepki gerçekten çıkabiliyor</h2>
 <div class="row" style="gap:96px">
@@ -297,9 +308,9 @@ section{position:absolute;left:0;top:0;width:1920px;height:1080px;transform:scal
 </div>
 </div>
 <p class="foot">İki örnek de zamanlama üzerinden işliyor. SIR modellerindeki benzeri: Floyd, Kay ve Shapiro, Bull. Math. Biol. 70(3), 2008.</p>
-<p class="pageno">14</p>
+<p class="pageno">15</p>
 </section></div>
-<div class="s" id="s-15"><section id="yedek-zarf" lang="tr">
+<div class="s" id="s-16"><section id="yedek-zarf" lang="tr">
 <p class="eyebrow">Yedek: Garantinin ikinci yüzü</p>
 <h2 class="head" style="width:1728px;font-size:64px">İki uç senaryo, modelin bütün tahminlerini zarfın içine alıyor</h2>
 <p class="body" style="width:1500px;margin:0 0 64px 0">Yakıt, nem ve başlangıç ateşi her hücrede %10 belirsizse, garantili varyantın iki uç çalıştırması aradaki her girdinin tahminini sınırlıyor. Garantisi olmayan FC-NCA’da sekiz köşe çalıştırması bile sınır değil. Soru, simülatörün bu zarfta kalıp kalmadığı.</p>
@@ -308,9 +319,9 @@ section{position:absolute;left:0;top:0;width:1920px;height:1080px;transform:scal
 <div class="stat"><p class="big" style="font-size:72px">%96,2 ve %86,2</p><p class="small">aktif hücre ve adımlardan simülatörün zarfta kaldığı pay, temel ve ikinci simülatör</p></div>
 <div class="stat"><p class="big" style="font-size:72px">%100 ve %89,5</p><p class="small">simülatörün toplam yanan alanının iki sınır arasında kaldığı örnekler</p></div>
 </div>
-<p class="pageno">15</p>
+<p class="pageno">16</p>
 </section></div>
-<div class="s" id="s-16"><section id="yedek-protokol" lang="tr">
+<div class="s" id="s-17"><section id="yedek-protokol" lang="tr">
 <p class="eyebrow">Yedek: Ayarlı tekrar</p>
 <h2 class="head" style="width:1728px;font-size:64px">Ayardan sonra doğruluk arttı, sıralama değişti, sonuç kaldı</h2>
 <table style="font-size:30px;color:#111111;width:1550px">
@@ -321,7 +332,7 @@ section{position:absolute;left:0;top:0;width:1920px;height:1080px;transform:scal
 <tr><td>U-Net</td><td style="text-align:right">0,927</td><td style="text-align:right">0,739</td><td style="text-align:right">0,059</td><td style="text-align:right">0,050</td></tr>
 </table>
 <p class="body" style="margin-top:56px;width:1500px">Kuralsız NCA’nın tahmini ile sonuç arasındaki fark, 4.000 yerine 12.000 plan denenince büyüdü: 1. simülatörde 0,113’ten 0,179’a, 2. simülatörde 0,039’dan 0,125’e. Garantili varyantta fark aynı kaldı.</p>
-<p class="pageno">16</p>
+<p class="pageno">17</p>
 </section></div>
 </main>
 <div id="bar"><button id="prev">Geri</button><button id="next">İleri</button><button id="full">Tam ekran</button></div>

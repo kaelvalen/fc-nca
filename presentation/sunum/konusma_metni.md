@@ -52,18 +52,22 @@ Ortalama bir ayrıntıyı saklıyor. Yangın şeridinde garantili varyant iki si
 
 8-fire, ilk FC-NCA’nın algı katmanına eklediğim sekiz ateş çekirdeği. Her çekirdek başlangıçta bir komşu hücreyi olduğu gibi kopyalıyor, yani yön bilgisini baştan veriyor. Eğitimde bu çekirdekler rüzgâr ve eğime göre şekilleniyor. Maliyeti çok küçük: bin küsur parametre.
 
-## 13. Garantili varyant: ağ yakıtı görmez, hızlar asla negatif olamaz
+## 13. Kısıtlar da çekirdekler de tek başına yetmiyor, ikisi birlikte en iyisi
+
+Avantaj kısıtlardan mı, sekiz çekirdekten mi geliyor? Eksik iki modeli de eğitip planlattım. Tek başına hiçbiri yetmiyor. Sadece kısıt eklemek modeli kötüleştiriyor; sadece çekirdek eklemek birinci simülatörde işe yarıyor ama ikinci simülatörde model çöküyor. En düşük kayıp, ikisi bir aradayken çıkıyor, yani FC-NCA'da.
+
+## 14. Garantili varyant: ağ yakıtı görmez, hızlar asla negatif olamaz
 
 Garantili varyantta ağ yakıtı ve nemi hiç görmüyor. Sadece eğime ve rüzgâra bakıp komşulardan geçiş hızlarını, sönme hızını ve tutuşma eşiğini veriyor; geçiş hızları negatif olamıyor. Yangını ısı biriktiren bir hücresel otomat yürütüyor. Bu yapıda az yakıtın çok yanma vermesi imkânsız; ispatı makalede. Sınırı: hava sabit ve ısı sızmıyorsa geçerli.
 
-## 14. Varsayımlar bozulunca ters tepki gerçekten çıkabiliyor
+## 15. Varsayımlar bozulunca ters tepki gerçekten çıkabiliyor
 
 Önerme 1 iki varsayıma dayanıyor: ağırlıklar sabit, ısı sızmıyor. İkisi de bozulunca, fizik doğru olsa bile yakıtı azaltmak yanmayı artırabiliyor. İki örnek de zamanlama üzerinden: yakıt kesilince ateş geç geliyor ve ya sert havaya ya da kayan bir ısı zirvesine denk geliyor. Kodlar src/experiments altında, weather_timing.py ve leaky_mono.py.
 
-## 15. İki uç senaryo, modelin bütün tahminlerini zarfın içine alıyor
+## 16. İki uç senaryo, modelin bütün tahminlerini zarfın içine alıyor
 
 Garantinin planlamadan bağımsız bir faydası var: belirsizlik zarfı. Girdiler yüzde 10 belirsizken garantili varyantın iki uç çalıştırması aradaki her tahmini sınırlıyor. Modelin kendisi için bu yüzde yüz, ispat gereği. Simülatör ise temel simülatörde hücrelerin yüzde 96’sında, ikinci simülatörde yüzde 86’sında zarfın içinde kalıyor.
 
-## 16. Ayardan sonra doğruluk arttı, sıralama değişti, sonuç kaldı
+## 17. Ayardan sonra doğruluk arttı, sıralama değişti, sonuç kaldı
 
 Kayıtlı protokol çoğu modeli az eğitmişti. Hepsini ayrı ayrı ayarladım ve deneyi tekrarladım. Doğruluk arttı, sıralama değişti, ama FC-NCA yine en iyi, garantili varyant yine FC-NCA’nın gerisinde. Asıl ilginç olan kuralsız NCA: daha çok arama yapınca açığı büyüyor, yani planlayıcı onun hatalarını sömürüyor. Garantili varyantta bu olmuyor.

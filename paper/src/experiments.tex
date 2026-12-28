@@ -126,6 +126,26 @@ Sensitivity to fuel & \rhoBothFuel & \rhoFireFuel & \rhoThinFuel \\
 
 Two rollouts of the monotone model bound the burned fuel in every cell when fuel, moisture and initial fire are uncertain, here by 10\%. These bounds hold for the model, not for the simulator: they cover \envB\% of the active cells and steps in the base simulator and \envH\% in the second. FC-NCA gives no such bounds. When we ran it at all eight corners of the same uncertainty in the second simulator, at least one cell left the range by more than \const{0.01} fuel in \spillDraws\% of the samples, although the total burned area never did. The guarantee thus matters for statements about a single cell.
 
+\subsection{Constraints or Kernels?}
+
+FC-NCA differs from the unconstrained NCA in its constraints and in its eight learned kernels. In an exploratory addition, written down before the two models were trained, we filled the two missing cells: the first FC-NCA, which has the constraints but only the four fixed filters, and an NCA with the learned kernels and the unconstrained update. Both used the shared setting, five seeds and the same test scenarios (Table~\ref{tab:ablation}). Neither part helps on its own. With the constraints but without the kernels, regret rises to \ablBFcFour{} and \ablHFcFour{}, above the unconstrained NCA. With the kernels but without the constraints, it falls to \ablBUncEight{} in the base simulator but rises to \ablHUncEight{} in the second, the worst of the four. Averaged over the other part, the kernels lowered regret by \ablKerB{} in the base simulator (Holm-adjusted $p\pAblKerB$, $p\pAblKerBSeed$ over seeds) and the constraints by \ablConH{} in the second ($p\pAblConH$, but $p\pAblConHSeed$ over seeds). The other two averages were \ablKerH{} and \ablConB{}. Only the combination works: in both simulators FC-NCA has the lowest regret of the four. One reading is that the kernels let the network resolve the direction of spread, and the constraints keep such a network from inventing fire and fuel when the burn law changes. We did not test this reading.
+
+\begin{table}[t]
+\caption{Exploratory: regret with and without the constraints and the learned kernels. Shared setting, 4,000 evaluations, means over 5 seeds, 32 scenarios and both treatments.}
+\label{tab:ablation}
+\centering
+\begin{tabular}{lcccc}
+\toprule
+ & \multicolumn{2}{c}{Base simulator} & \multicolumn{2}{c}{Second simulator} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+ & Kernels & No kernels & Kernels & No kernels \\
+\midrule
+Constraints & \textbf{\ablBFc} & \ablBFcFour & \textbf{\ablHFc} & \ablHFcFour \\
+No constraints & \ablBUncEight & \ablBUnc & \ablHUncEight & \ablHUnc \\
+\bottomrule
+\end{tabular}
+\end{table}
+
 \subsection{Satellite Data}
 \label{sec:wsts}
 

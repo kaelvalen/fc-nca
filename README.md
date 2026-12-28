@@ -34,7 +34,7 @@ Regret at 4,000 evaluations, averaged over firebreaks and thinning, on 32 test s
 | U-Net, trained mask | 0.091 | 0.116 | not run | not run |
 
 - The main hypothesis, that unconstrained models promise too much and plan worse than the constrained NCAs, held in none of its comparisons, with registered or tuned models. It required a larger gap and a larger regret at once. On regret alone, which was not a registered test, FC-NCA is better than four of its five competitors in the base simulator and two in the second (Holm-corrected).
-- FC-NCA has both constraints and eight learned kernels, and the unconstrained NCA has neither. No model with only one of them was tested, so the source of the advantage is open.
+- FC-NCA has both constraints and eight learned kernels, and the unconstrained NCA has neither. An exploratory 2 x 2 run (amendment 15, `kernel_ablation.py`) found that neither part lowers regret in both simulators on its own: constraints without kernels gave regret 0.109 and 0.165, kernels without constraints 0.047 and 0.186. Only the combination gave the lowest regret, 0.036 and 0.053.
 - The monotone model loses on thinning, whose effect it underestimates.
 - With registered models, a search of 12,000 evaluations widened the gap of FC-NCA and not that of the monotone model. Tuned models did not confirm this, so it is not counted as a benefit of the guarantee.
 - The tuned unconstrained NCA promised too much, and its gap widened with the larger search (0.113 to 0.179 in the base simulator, 0.039 to 0.125 in the second). This was not a registered test.

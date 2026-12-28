@@ -113,6 +113,7 @@ def compare(sim: str) -> pd.DataFrame:
         e = effects(g).set_index("effect")["diff"]
         out[f"diff_{treatment}"] = out.effect.map(e)
     out.to_csv(f"results/planning/{sim}_ablation_effects.csv", index=False)
+    df.groupby("model").regret.mean().rename("regret").to_csv(f"results/planning/{sim}_ablation_cells.csv")
     return out
 
 
