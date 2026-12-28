@@ -8,7 +8,7 @@ for i,k in enumerate(order,1):
     h=re.sub(r'<aside>.*?</aside>\n?','',open(P+f'slides/{k}.html').read(),flags=re.S)
     if k=='cover':
         h,n=re.subn(r'<img class="px"[^>]*>','<canvas id="c" width="128" height="72" role="img" aria-label="Hücrelerden oluşan ormanda FC-NCA modelinin hesapladığı yangın; temizlenmiş hücrelerle yazılmış FC-NCA harfleri yanmıyor"></canvas>',h); assert n==1
-        h=h.replace('</section>','<p id="live" style="position:absolute;left:96px;top:962px;width:1040px;margin:0;font-size:27px;font-weight:600">Model yükleniyor</p>\n</section>')
+        h=h.replace('</section>','<p id="live" hidden></p>\n</section>')
     h=re.sub(r'\.\./img/([\w]+\.png)',lambda m:'data:image/png;base64,'+b64(R+'img/'+m[1]),h)
     assert '../img/' not in h,k
     h=h.replace('<p class="pageno"></p>',f'<p class="pageno">{i}</p>')
@@ -69,7 +69,7 @@ html=f'''<!DOCTYPE html>
 <head>
 <meta charset="utf-8">
 <title>FC-NCA sunumu</title>
-<meta name="claude:search" content="FC-NCA projesinin 16 slaytlık sunumu, tek sayfa halinde. Kapakta eğitilmiş model tarayıcıda canlı çalışır: piksel ormanda yangın yayılır, tıklayınca yeni yangın başlar. Ok tuşlarıyla ilerlenir, F tam ekran açar, telefonda slaytlar alt alta kayar.">
+<meta name="claude:search" content="FC-NCA projesinin 9 slaytlık sunumu, tek sayfa halinde. Kapakta eğitilmiş model tarayıcıda canlı çalışır: piksel ormanda yangın yayılır, tıklayınca yeni yangın başlar. Ok tuşlarıyla ilerlenir, F tam ekran açar, telefonda slaytlar alt alta kayar.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
 {ff}{css}
